@@ -1,0 +1,62 @@
+name: Update Logo
+
+on:
+  # 定时触发：每 3 天一次，UTC 03:00（北京时间 11:00）
+  schedule:
+    - cron: '0 3 */3 * *'
+  # 手动触发
+  workflow_dispatch:
+
+permissions:
+  contents: write   # 允许 workflow 提交更改
+
+concurrency:
+  group: update-iptv
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run fetch script
+        run: |
+          python Update.py
+
+      - name: Show diff summary
+        if: always()
+        run: |
+          echo "=== git status ==="
+          git status --short || true
+          echo "=== 目录大小 ==="
+          du -sh logo 2>/dev/null || true
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A logo
+
+          if git diff --cached --quiet; then
+            echo "没有变更，跳过提交。"
+            exit 0
+          fi
+
+          git commit -m "chore: update IPTV logo sources ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          echo "推送到分支: $BRANCH"
+          git push origin "HEAD:${BRANCH}"

@@ -1,5 +1,6 @@
 频道logo图标：
 https://github.com/mytv-android/myTVlogo
+https://github.com/CCSH/IPTV/
 
 节目单：
 https://github.com/mytv-android/myEPG
