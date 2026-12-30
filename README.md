@@ -24,6 +24,12 @@
 ### 台标 LOGO
 采用标准化命名规则，与直播源频道名一一对应，可直接在播放器中自动加载显示。
 
+**自用调格式：**
+```
+https://logo.wxwb.dpdns.org/logo/{name|lowercase}.png
+https://logo.168x.dpdns.org/logo/{name|lowercase}.png
+```
+
 **调用格式：**
 ```
 https://raw.githubusercontent.com/168xx/TVicon/refs/heads/main/logo/{频道名}.png
