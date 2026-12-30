@@ -1,4 +1,4 @@
-name: Update Logo
+name: 更新仓库地址
 
 on:
   # 定时触发：每 3 天一次，UTC 03:00（北京时间 11:00）
