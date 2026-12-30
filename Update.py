@@ -26,17 +26,17 @@ REPO_ROOT = Path(__file__).resolve().parent
 # 默认配置（可被环境变量覆盖：SOURCES_JSON）
 DEFAULT_SOURCES = [
     {
-        "name": "myTVlogo",
-        "url": "https://github.com/mytv-android/myTVlogo/archive/refs/heads/main.zip",
-        "target": "logo",
-        "include": ["img"],
-        "exclude": [".github"],
-    },
-    {
         "name": "CCSH-IPTV",
         "url": "https://github.com/CCSH/IPTV/archive/refs/heads/main.zip",
         "target": "logo",
         "include": ["logo"],
+        "exclude": [".github"],
+    },
+    {
+        "name": "myTVlogo",
+        "url": "https://github.com/mytv-android/myTVlogo/archive/refs/heads/main.zip",
+        "target": "logo",
+        "include": ["img"],
         "exclude": [".github"],
     },
 ]
