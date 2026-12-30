@@ -1,0 +1,5 @@
+频道logo图标：
+https://github.com/mytv-android/myTVlogo
+
+节目单：
+https://github.com/mytv-android/myEPG
